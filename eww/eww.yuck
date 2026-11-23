@@ -88,7 +88,7 @@
         (label :class "day" :text {datetime.day})
         (label :text {datetime.date})
         ; Montréal time, more discreet: maple leaf above
-        (box :class "mtl" :orientation "v" :space-evenly false :tooltip "Montréal : ${datetime.mtl_full}"
+        (box :class "mtl secondary" :orientation "v" :space-evenly false :tooltip "Montréal : ${datetime.mtl_full}"
           (label :text "")
           (label :text {datetime.mtl}))))
     (box :class "separator")))

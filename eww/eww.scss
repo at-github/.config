@@ -107,9 +107,17 @@ scrollbar slider {
   margin-top: 12px;
 }
 
-// Montréal time, under the date: smaller and dimmer than the local time
-.mtl {
+// Secondary text: dimmer than the main text, also on hover
+.secondary {
   color: $color1;
+}
+
+.clickable:hover .secondary {
+  color: mix($color0, $color2, 70%);
+}
+
+// Montréal time, under the date: smaller than the local time (and secondary)
+.mtl {
   font-size: 15px;
   margin-top: 9px;
 }
