@@ -181,6 +181,9 @@ exec --no-startup-id dunst
 # Barre verticale eww (a besoin qu'i3 tourne, les couleurs pywal viennent de .xinitrc)
 exec_always --no-startup-id ~/.config/eww/launch.sh
 
+# Couleurs des onglets kitty depuis pywal (relancer kitty ou ctrl+shift+r)
+exec_always --no-startup-id ~/.local/bin/wal-kitty-tabs.sh
+
 # Put in .xinitrc before i3 :
 # ```sh
 # ```
