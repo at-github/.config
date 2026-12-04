@@ -110,6 +110,8 @@ bindsym $mod+Shift+0 move container to workspace 10
 for_window [class="Signal"] move to workspace 1
 for_window [class="Ferdium"] move to workspace 2
 for_window [class="Evolution"] move to workspace 2, border pixel 10
+# kitty hides its decorations (for GNOME), i3 obeys and drops the border
+for_window [class="kitty"] border pixel 10
 for_window [class="Yad"] floating enable move position 93 ppt 50 px
 
 # pulse audio volume control
