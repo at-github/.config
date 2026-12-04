@@ -6,6 +6,8 @@ tmux set -g status-style "bg=${background:-colour235},fg=${color7:-colour130}"
 
 tmux set -g window-status-style "fg=${color7:-colour244}"
 tmux set -g window-status-current-style "fg=${foreground:-colour235},bg=${color10:-colour136}"
+# Activity: italics instead of default reverse (needs tmux-256color, not screen*)
+tmux set -g window-status-activity-style "fg=${color7:-colour244},italics"
 tmux set -g status-left-style "fg=${color8:-colour244}"
 tmux set -g status-right-style "fg=${color8:-colour244}"
 
