@@ -38,14 +38,24 @@ def request_error(error):
     return f"a échoué ({type(error).__name__})"
 
 
-def fetch_states():
-    """All the states by entity id; Unreadable if Home Assistant fails."""
+def ask_home_assistant(request):
+    """What request(client) returns; Unreadable if Home Assistant fails."""
     load_dotenv(BIN / ".env")
     url = os.environ["HA_URL"]
     try:
-        return HomeAssistant(url=url, token=os.environ["HA_TOKEN"]).states()
+        return request(HomeAssistant(url=url, token=os.environ["HA_TOKEN"]))
     except requests.RequestException as error:
         raise Unreadable(f"Home Assistant ({url}) {request_error(error)}") from None
+
+
+def fetch_states():
+    """All the states by entity id; Unreadable if Home Assistant fails."""
+    return ask_home_assistant(lambda client: client.states())
+
+
+def fetch_daily_forecast(entity_id):
+    """Daily forecasts of a weather entity; Unreadable if Home Assistant fails."""
+    return ask_home_assistant(lambda client: client.forecasts(entity_id))
 
 
 def entity(states, entity_id):

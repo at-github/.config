@@ -135,4 +135,6 @@ def main():
     print(json.dumps(weather, ensure_ascii=False))
 
 
-main()
+# forecast.py imports the sky icons
+if __name__ == "__main__":
+    main()

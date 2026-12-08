@@ -137,6 +137,11 @@ scrollbar slider {
   border-bottom: 2px solid $color1;
 }
 
+// Same side padding as the calendar cells, so the days line up
+.forecast {
+  padding: 0 6px 12px;
+}
+
 // GTK draws each day's number at the top of its cell, the padding adds the spacing below
 calendar {
   padding: 12px 6px;

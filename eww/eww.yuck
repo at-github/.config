@@ -16,9 +16,16 @@
     (infos)))
 
 ; Opened by a click on the clock, just left of the bar (x offset = bar width)
+; The week's forecast above the month: one column per day from today, sky
+; icon and highest temperature, the details in the tooltip
 (defwindow calendar
   :geometry (geometry :anchor "top right" :x "-60px" :y "0px")
-  (box :class "calendar-window"
+  (box :class "calendar-window" :orientation "v" :space-evenly false
+    (box :class "forecast"
+      (for day in forecast
+        (box :class "${day.alert ? "alert" : ""}" :orientation "v" :space-evenly false :tooltip {day.tooltip}
+          (label :class "icon" :text {day.icon})
+          (label :text {day.text}))))
     (eventbox :cursor "hand2"
       (calendar :onclick "scripts/calendar.sh day {0} {1} {2}"))))
 
@@ -33,6 +40,7 @@
 (deflisten network :initial `{"icon":"","speed":""}` "scripts/network.py")
 (defpoll weather :initial `{"sky":{"icon":"","text":"","tooltip":"","alert":false,"small":false,"markup":""},"wind":{"icon":"","text":"","tooltip":"","alert":false}}` :interval "60s" "scripts/weather.py")
 (defpoll home_assistant :initial "[]" :interval "60s" "scripts/home-assistant.py")
+(defpoll forecast :initial "[]" :interval "1800s" "scripts/forecast.py")
 ; `date` rather than formattime, to get the day name in the system locale
 ; Montréal: America/Toronto, the canonical zone (America/Montreal is a link to it)
 (defpoll datetime :initial `{"hour":"","minute":"","day":"","date":"","full":"","mtl":"","mtl_full":""}` :interval "30s"
