@@ -20,14 +20,16 @@
 ; icon and highest temperature, the details in the tooltip
 (defwindow calendar
   :geometry (geometry :anchor "top right" :x "-60px" :y "0px")
-  (box :class "calendar-window" :orientation "v" :space-evenly false
-    (box :class "forecast"
-      (for day in forecast
-        (box :class "${day.alert ? "alert" : ""}" :orientation "v" :space-evenly false :tooltip {day.tooltip}
-          (label :class "icon" :text {day.icon})
-          (label :text {day.text}))))
-    (eventbox :cursor "hand2"
-      (calendar :onclick "scripts/calendar.sh day {0} {1} {2}"))))
+  ; Closed once the pointer has left both the calendar and the clock
+  (eventbox :onhover "scripts/calendar.sh enter" :onhoverlost "scripts/calendar.sh leave"
+    (box :class "calendar-window" :orientation "v" :space-evenly false
+      (box :class "forecast"
+        (for day in forecast
+          (box :class "${day.alert ? "alert" : ""}" :orientation "v" :space-evenly false :tooltip {day.tooltip}
+            (label :class "icon" :text {day.icon})
+            (label :text {day.text}))))
+      (eventbox :cursor "hand2"
+        (calendar :onclick "scripts/calendar.sh day {0} {1} {2}")))))
 
 ; Opened by a click on the power icon, just left of the bottom of the bar
 (defwindow power
@@ -90,6 +92,7 @@
 (defwidget clock []
   (box :class "clock" :orientation "v" :space-evenly false
     (eventbox :class "clickable" :onclick "scripts/calendar.sh toggle" :cursor "hand2" :tooltip "${datetime.full} — clic : calendrier"
+              :onhover "scripts/calendar.sh enter" :onhoverlost "scripts/calendar.sh leave"
       (box :class "clock-content" :orientation "v" :space-evenly false
         (label :class "time" :text {datetime.hour})
         (label :class "time" :text {datetime.minute})
