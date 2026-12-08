@@ -133,8 +133,10 @@
     (info :icon "󰻠" :text "${round(EWW_CPU.avg, 0)}%" :tooltip "Processeur utilisé")
     (label :class "icon cell caps" :visible {keyboard.caps} :text "󰌎" :tooltip "Majuscules verrouillées")
     (info :icon "" :text {keyboard.layout} :tooltip "Disposition du clavier")
-    (info :icon {network.icon} :text {network.speed}
-          :tooltip {network.tooltip})
+    ; Click: connections editor, detached (eww kills onclick commands after 200ms)
+    (eventbox :class "clickable" :cursor "hand2" :onclick "setsid -f nm-connection-editor"
+      (info :icon {network.icon} :text {network.speed}
+            :tooltip {network.tooltip}))
     (box :class "separator")
     (box :class "updates" :orientation "v" :space-evenly false
       (for update in updates

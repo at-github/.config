@@ -69,5 +69,6 @@ while True:
         name = wifi_name(interface) if wireless else ""
         label = f"{interface} (Wi-Fi « {name} »)" if name else interface
         tooltip = f"Interface : {label}\n↓ {speed}/s  ↑ {upload}/s\nIP : {local_ip()}"
+    tooltip += "\nClic : gérer les connexions"
     print(json.dumps({"icon": icon, "speed": speed, "tooltip": tooltip}, ensure_ascii=False), flush=True)
     time.sleep(INTERVAL)
