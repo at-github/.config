@@ -155,7 +155,7 @@
       (eventbox :cursor "hand2"
         (button :class "${ws.focused ? "focused" : ""} ${ws.urgent ? "urgent" : ""}"
                 :onclick "i3-msg workspace number ${ws.num}"
-                :tooltip "Workspace ${ws.num}"
+                :tooltip {ws.tooltip}
           "${ws.icon}")))))
 
 ; On-screen display for volume and media keys, centered on the screen.
