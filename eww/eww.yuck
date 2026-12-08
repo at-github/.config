@@ -40,7 +40,7 @@
     (eventbox :cursor "hand2" (button :onclick "systemctl poweroff" :tooltip "Éteindre" "󰤂"))))
 
 (deflisten keyboard :initial `{"layout":"","caps":false}` "scripts/keyboard.py")
-(deflisten network :initial `{"icon":"","speed":""}` "scripts/network.py")
+(deflisten network :initial `{"icon":"","speed":"","tooltip":""}` "scripts/network.py")
 (defpoll weather :initial `{"sky":{"icon":"","text":"","tooltip":"","alert":false,"small":false,"markup":""},"wind":{"icon":"","text":"","tooltip":"","alert":false}}` :interval "60s" "scripts/weather.py")
 (defpoll home_assistant :initial "[]" :interval "60s" "scripts/home-assistant.py")
 (defpoll forecast :initial "[]" :interval "1800s" "scripts/forecast.py")
@@ -134,7 +134,7 @@
     (label :class "icon cell caps" :visible {keyboard.caps} :text "󰌎" :tooltip "Majuscules verrouillées")
     (info :icon "" :text {keyboard.layout} :tooltip "Disposition du clavier")
     (info :icon {network.icon} :text {network.speed}
-          :tooltip {network.speed != "" ? "Débit descendant : ${network.speed}/s" : "Hors ligne"})
+          :tooltip {network.tooltip})
     (box :class "separator")
     (box :class "updates" :orientation "v" :space-evenly false
       (for update in updates

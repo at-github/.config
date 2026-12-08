@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
-"""Print the network icon and download speed as JSON (for deflisten)."""
+"""Print the network icon, download speed and tooltip as JSON (for deflisten).
+
+The tooltip gives the interface (and the Wi-Fi network, if any), the download
+and upload speeds and the local IP address.
+"""
 import json
+import socket
+import subprocess
 import time
 from pathlib import Path
 
@@ -27,16 +33,41 @@ def human_speed(bytes_per_second):
         value /= 1024
 
 
-previous_interface, previous_rx = None, 0
+def local_ip():
+    """Source address of the default route; a UDP connect sends nothing."""
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
+        try:
+            probe.connect(("192.0.2.1", 9))
+        except OSError:
+            return "?"
+        return probe.getsockname()[0]
+
+
+def wifi_name(interface):
+    """SSID the interface is connected to, or "" if unknown."""
+    link = subprocess.run(["iw", "dev", interface, "link"], capture_output=True, text=True).stdout
+    return next((line.split(":", 1)[1].strip() for line in link.splitlines() if line.strip().startswith("SSID:")), "")
+
+
+def read_bytes(path, direction):
+    return int((path / f"statistics/{direction}_bytes").read_text())
+
+
+previous_interface, previous_rx, previous_tx = None, 0, 0
 while True:
-    icon, speed = ICON_OFFLINE, ""
+    icon, speed, tooltip = ICON_OFFLINE, "", "Hors ligne"
     interface = default_interface()
     if interface:
         path = Path("/sys/class/net", interface)
-        rx = int((path / "statistics/rx_bytes").read_text())
-        icon = ICON_WIFI if (path / "wireless").exists() else ICON_WIRED
-        delta = rx - previous_rx if interface == previous_interface else 0
-        speed = human_speed(delta / INTERVAL)
-        previous_interface, previous_rx = interface, rx
-    print(json.dumps({"icon": icon, "speed": speed}, ensure_ascii=False), flush=True)
+        rx, tx = read_bytes(path, "rx"), read_bytes(path, "tx")
+        wireless = (path / "wireless").exists()
+        icon = ICON_WIFI if wireless else ICON_WIRED
+        same = interface == previous_interface
+        speed = human_speed((rx - previous_rx if same else 0) / INTERVAL)
+        upload = human_speed((tx - previous_tx if same else 0) / INTERVAL)
+        previous_interface, previous_rx, previous_tx = interface, rx, tx
+        name = wifi_name(interface) if wireless else ""
+        label = f"{interface} (Wi-Fi « {name} »)" if name else interface
+        tooltip = f"Interface : {label}\n↓ {speed}/s  ↑ {upload}/s\nIP : {local_ip()}"
+    print(json.dumps({"icon": icon, "speed": speed, "tooltip": tooltip}, ensure_ascii=False), flush=True)
     time.sleep(INTERVAL)
