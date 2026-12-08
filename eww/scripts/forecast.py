@@ -2,7 +2,7 @@
 """Print the week's forecast for the calendar window as JSON (for defpoll).
 
 One column per day, from today: the Météo-France sky icon (day variant) and
-the highest temperature; the details in the tooltip. Unreadable forecast: a
+the highest temperature, the lowest under it; the details in the tooltip. Unreadable forecast: a
 single red bug icon, the reason in its tooltip.
 """
 import json
@@ -24,13 +24,16 @@ def day_column(day):
     icon, _, description = CONDITIONS.get(day["condition"], (UNKNOWN_ICON, UNKNOWN_ICON, day["condition"]))
     high = number(day.get("temperature"), FORECAST, "la température prévue")
     details = [f"{moment:%A %-d %B} : {description}", f"Max : {decimal(high)}°"]
+    low_text = ""
     if day.get("templow") is not None:
-        details.append(f"Min : {decimal(number(day['templow'], FORECAST, 'la température minimale prévue'))}°")
+        low = number(day["templow"], FORECAST, "la température minimale prévue")
+        details.append(f"Min : {decimal(low)}°")
+        low_text = f"{round(low)}°"
     if day.get("precipitation") is not None:
         details.append(f"Précipitations : {decimal(day['precipitation'])} mm")
     if day.get("humidity") is not None:
         details.append(f"Humidité : {day['humidity']}%")
-    return {"icon": icon, "text": f"{round(high)}°", "tooltip": "\n".join(details), "alert": False}
+    return {"icon": icon, "text": f"{round(high)}°", "low": low_text, "tooltip": "\n".join(details), "alert": False}
 
 
 def main():
@@ -39,7 +42,7 @@ def main():
     try:
         columns = [day_column(day) for day in fetch_daily_forecast(FORECAST)[:DAYS]]
     except Unreadable as error:
-        columns = [{"icon": BUG_ICON, "text": "", "tooltip": f"Prévisions : {error}", "alert": True}]
+        columns = [{"icon": BUG_ICON, "text": "", "low": "", "tooltip": f"Prévisions : {error}", "alert": True}]
     print(json.dumps(columns, ensure_ascii=False))
 
 

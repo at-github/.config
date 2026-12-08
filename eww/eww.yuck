@@ -17,7 +17,7 @@
 
 ; Opened by a click on the clock, just left of the bar (x offset = bar width)
 ; The week's forecast above the month: one column per day from today, sky
-; icon and highest temperature, the details in the tooltip
+; icon, highest temperature and lowest one (dimmer), the details in the tooltip
 (defwindow calendar
   :geometry (geometry :anchor "top right" :x "-60px" :y "0px")
   ; Closed once the pointer has left both the calendar and the clock
@@ -27,7 +27,8 @@
         (for day in forecast
           (box :class "${day.alert ? "alert" : ""}" :orientation "v" :space-evenly false :tooltip {day.tooltip}
             (label :class "icon" :text {day.icon})
-            (label :text {day.text}))))
+            (label :text {day.text})
+            (label :class "forecast-low secondary" :text {day.low}))))
       (eventbox :cursor "hand2"
         (calendar :onclick "scripts/calendar.sh day {0} {1} {2}")))))
 

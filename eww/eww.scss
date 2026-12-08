@@ -139,12 +139,17 @@ scrollbar slider {
 
 // Same side padding as the calendar cells, so the days line up
 .forecast {
-  padding: 0 6px 20px;
+  padding: 0 6px 19px;
+}
+
+// Lowest temperature, under the highest: smaller (and secondary)
+.forecast-low {
+  font-size: 15px;
 }
 
 // GTK draws each day's number at the top of its cell, the padding adds the spacing below
 calendar {
-  padding: 14px 6px;
+  padding: 13px 6px;
 }
 
 calendar.button {
