@@ -69,7 +69,7 @@
       ; Lines with a `toggle` entity (plugs) switch it on click. Detached:
       ; eww kills onclick commands after a fraction of a second
       (for line in {block.lines}
-        (eventbox :class "${line.toggle != "" ? "clickable" : ""}"
+        (eventbox :class "ha-line ${line.toggle != "" ? "clickable" : ""}"
                   :cursor "${line.toggle != "" ? "hand2" : "default"}"
                   :onclick "${line.toggle != "" ? "setsid -f scripts/ha-toggle.py ${line.toggle}" : ""}"
           (box :class "${line.icon != "" ? "cell" : ""} ${line.active ? "active" : ""} ${line.attention ? "attention" : ""}" :tooltip {line.tooltip}
@@ -81,7 +81,7 @@
 (defwidget toggles []
   (box :orientation "v" :space-evenly false
     ; Ends the (scrollable) workspaces list
-    (box :class "separator above-clickable")
+    (box :class "separator")
     (eventbox :class "clickable" :onclick "scripts/toggles.sh redshift" :cursor "hand2"
               :tooltip {toggles.redshift_active ? "Redshift actif — clic pour le désactiver" : "Redshift désactivé — clic pour l'activer"}
       (label :class "icon cell" :text {toggles.redshift_icon}))
@@ -114,7 +114,7 @@
           :markup {weather.sky.markup ?: ""})
     (info :icon {weather.wind.icon} :text {weather.wind.text}
           :tooltip {weather.wind.tooltip} :alert {weather.wind.alert})
-    (box :class "separator above-clickable")))
+    (box :class "separator")))
 
 (defwidget infos []
   (box :class "infos"
@@ -135,13 +135,13 @@
     (info :icon "" :text {keyboard.layout} :tooltip "Disposition du clavier")
     (info :icon {network.icon} :text {network.speed}
           :tooltip {network.speed != "" ? "Débit descendant : ${network.speed}/s" : "Hors ligne"})
-    (box :class "separator above-clickable")
+    (box :class "separator")
     (box :class "updates" :orientation "v" :space-evenly false
       (for update in updates
         (eventbox :class "clickable" :onclick "scripts/updates.sh upgrade ${update.source}" :cursor "hand2"
           (info :icon {update.icon} :text {update.count}
                 :tooltip {update.count == "!" ? "Mises à jour ${update.name} : la vérification a échoué" : "Mises à jour ${update.name} en attente — clic pour mettre à jour"}))))
-    (box :class "separator above-clickable")
+    (box :class "separator")
     (eventbox :class "clickable" :onclick "eww open --toggle power" :cursor "hand2" :tooltip "Menu d'arrêt"
       (label :class "icon cell" :text "󰐥"))))
 
