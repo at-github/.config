@@ -90,10 +90,14 @@ def sky_cell(states):
     # Measured (bold) / forecast; one degree sign to fit the bar width
     forecast_text = f"{round(temperature)}°"
     text = f"{probe}/{forecast_text}"
+    forecast_exact = f"{temperature:.1f}".replace(".", ",")
+    humidity = forecast["attributes"].get("humidity")
+    humidity_line = f"\nHumidité (prévision) : {humidity}%" if humidity is not None else ""
     return cell(
         night_icon if is_night else day_icon,
         text,
-        f"{description[:1].upper()}{description[1:]}\n{probe_tooltip} / Prévision : {forecast_text}",
+        f"{description[:1].upper()}{description[1:]}\n{probe_tooltip} / Prévision : {forecast_exact}°"
+        f"{humidity_line}",
     ) | {
         "markup": f"<b>{probe}</b>/{forecast_text}",
         "alert": probe == BUG_ICON,

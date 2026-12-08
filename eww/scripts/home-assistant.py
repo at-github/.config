@@ -28,6 +28,8 @@ TOOLTIPS = {
     "cell_temperature": "Température des cellules — rouge sous 5° ou au-dessus de 45°",
     "plug": "clic pour basculer",
 }
+# Lines whose tooltip shows the unrounded value, with its unit
+EXACT_UNITS = {"temperature": "°", "humidity": "%"}
 # (low, high) bounds outside of which a value is worrying.
 # Cell temperature: charging resumes above 5°C, 45°C is the manual's upper limit.
 ALERT_BOUNDS = {
@@ -185,6 +187,9 @@ def build_line(name, reference, entities, states, display_name):
         attention, active, tooltip = battery_colors(value, entities, states)
     else:
         attention, active, tooltip = is_alert(name, value), is_active(name, value), TOOLTIPS[name]
+    # Unrounded value in the tooltip
+    if name in EXACT_UNITS:
+        tooltip = f"{tooltip} : {value:g}".replace(".", ",") + EXACT_UNITS[name]
     return line | {
         "text": FORMATS[name](value),
         "alert": False,
