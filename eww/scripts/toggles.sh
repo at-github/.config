@@ -25,9 +25,12 @@ print_states() {
     mic_icon=$''
   fi
 
-  # In use when an application is recording from any source
-  mic_in_use=false
-  [ -n "$(pactl list short source-outputs)" ] && mic_in_use=true
+  # In use when an application is recording from any source; their names
+  # (JSON string) for the tooltip
+  outputs=$(pactl -f json list source-outputs 2>/dev/null)
+  mic_in_use=$(jq 'length > 0' <<<"${outputs:-[]}")
+  mic_apps=$(jq -c '[.[].properties["application.name"] // empty] | unique | join(", ")
+    | if . == "" then "une application" else . end' <<<"${outputs:-[]}")
 
   xscreensaver_active=false
   xscreensaver_icon=$'\U000f180d'
@@ -36,8 +39,8 @@ print_states() {
     xscreensaver_icon=$'\U000f042f'
   fi
 
-  printf '{"redshift_active":%s,"redshift_icon":"%s","mic_muted":%s,"mic_icon":"%s","mic_in_use":%s,"xscreensaver_active":%s,"xscreensaver_icon":"%s"}\n' \
-    "$redshift_active" "$redshift_icon" "$mic_muted" "$mic_icon" "$mic_in_use" "$xscreensaver_active" "$xscreensaver_icon"
+  printf '{"redshift_active":%s,"redshift_icon":"%s","mic_muted":%s,"mic_icon":"%s","mic_in_use":%s,"mic_apps":%s,"xscreensaver_active":%s,"xscreensaver_icon":"%s"}\n' \
+    "$redshift_active" "$redshift_icon" "$mic_muted" "$mic_icon" "$mic_in_use" "$mic_apps" "$xscreensaver_active" "$xscreensaver_icon"
 }
 
 REFRESH_SECONDS=30

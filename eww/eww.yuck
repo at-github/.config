@@ -49,7 +49,7 @@
 (defpoll datetime :initial `{"hour":"","minute":"","day":"","date":"","full":"","mtl":"","mtl_full":""}` :interval "30s"
   `date +'{"hour":"%H","minute":"%M","day":"%a","date":"%d/%m","full":"%A %-d %B %Y",'; TZ=America/Toronto date +'"mtl":"%H:%M","mtl_full":"%A %-d %B, %H:%M"}'`)
 (defpoll updates :initial "[]" :interval "3600s" "scripts/updates.sh")
-(deflisten toggles :initial `{"redshift_active":false,"redshift_icon":"","mic_muted":false,"mic_icon":"","mic_in_use":false,"xscreensaver_active":false,"xscreensaver_icon":""}` "scripts/toggles.sh")
+(deflisten toggles :initial `{"redshift_active":false,"redshift_icon":"","mic_muted":false,"mic_icon":"","mic_in_use":false,"mic_apps":"","xscreensaver_active":false,"xscreensaver_icon":""}` "scripts/toggles.sh")
 
 ; Square cell (bar width), content centered; red text (`alert`, unreadable
 ; value) when ?alert is true, urgent workspace colors when ?attention is true,
@@ -126,7 +126,7 @@
       (for block in home_assistant
         (ha-block :block block)))
     (label :class "icon cell ${toggles.mic_in_use ? "mic-in-use" : ""}" :text {toggles.mic_icon}
-           :tooltip "${toggles.mic_muted ? "Micro coupé" : "Micro ouvert"}${toggles.mic_in_use ? " — utilisé par une application" : ""}")
+           :tooltip "${toggles.mic_muted ? "Micro coupé" : "Micro ouvert"}${toggles.mic_in_use ? " — utilisé par ${toggles.mic_apps}" : ""}")
     (info :icon "󰋊" :text "${round(EWW_DISK["/"].used_perc, 0)}%" :tooltip "Disque (/) utilisé")
     (info :icon "󰍛" :text "${round(EWW_RAM.used_mem_perc, 0)}%" :tooltip "Mémoire utilisée"
           :attention {EWW_RAM.used_mem_perc > 85})
