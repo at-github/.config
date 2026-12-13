@@ -145,17 +145,15 @@ gaps right 48px
 # Fonts
 font pango:RobotoMono Nerd Font 8
 
-set_from_resource $primary-bg    i3wm.color2 #FF0000
-set_from_resource $secondary-bg  i3wm.color1 #00FF00
-set_from_resource $thirty-bg     i3wm.color3 #0000FF
-set_from_resource $primary-txt   i3wm.color0 #FF00FF
-set_from_resource $secondary-txt   i3wm.color8 #FF00FF
+set_from_resource $bg      i3wm.color0  #000000
+set_from_resource $fg      i3wm.color15 #FFFFFF
+set_from_resource $accent  i3wm.color3  #0000FF
 
-# color_class           border        bg            txt
-client.focused          $thirty-bg    $thirty-bg  $primary-txt
-client.focused_inactive $secondary-bg $secondary-bg $primary-txt
-client.unfocused        $secondary-bg $secondary-bg $secondary-txt
-client.urgent           #990000       #990000       #FF0000
+# color_class           border   bg       txt     indicator child_border
+client.focused          $fg      $fg      $bg     $fg       $fg
+client.focused_inactive $bg      $bg      $fg     $bg       $bg
+client.unfocused        $bg      $bg      $fg     $bg       $bg
+client.urgent           $accent  $accent  $bg     $accent   $accent
 
 #######################################################################
 # automatically start i3-config-wizard to offer the user to create a
