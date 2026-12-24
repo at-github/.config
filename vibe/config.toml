@@ -1,0 +1,18 @@
+theme = "auto"
+vim_keybindings = true
+include_commit_signature = false
+
+[tools.bash]
+allowlist_extra = [
+    "git rev-parse HEAD",
+    "mv",
+    "python3",
+    "vibe-path:exact:/home/tarik/.vibe",
+    "vibe-path:exact:/home/tarik/.vibe/config.d",
+    "vibe-path:exact:/home/tarik/.vibe/config.toml",
+]
+
+[tools.read_file]
+allowlist_extra = [
+    "vibe-path:exact:/home/tarik/.vibe/config.toml",
+]

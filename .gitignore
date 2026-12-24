@@ -82,3 +82,7 @@ zsh/.zcompdump*
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Vibe : rien n'est suivi par défaut, on whiteliste au cas par cas
+!vibe/
+!vibe/config.toml
