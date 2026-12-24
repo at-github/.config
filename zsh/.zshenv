@@ -13,3 +13,6 @@ export ZSH="$HOME/.config/zsh/.oh-my-zsh"
 export PATH="$PATH:$HOME/.rvm/bin"
 
 export PYTHONSTARTUP="$HOME/.config/python/python_prompt.py"
+
+# Vibe : home déplacé dans ~/.config (versionné avec les dotfiles)
+export VIBE_HOME="$XDG_CONFIG_HOME/vibe"
