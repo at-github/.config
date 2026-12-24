@@ -1,18 +1,27 @@
 theme = "auto"
 vim_keybindings = true
 include_commit_signature = false
+default_approval_policy = "accept-edits"
 
 [tools.bash]
 allowlist_extra = [
-    "git rev-parse HEAD",
+    "git rev-parse *",
     "mv",
-    "python3",
-    "vibe-path:exact:/home/tarik/.vibe",
-    "vibe-path:exact:/home/tarik/.vibe/config.d",
-    "vibe-path:exact:/home/tarik/.vibe/config.toml",
+    "git status*", "git log*", "git diff*", "git show*",
+    "git mv *",
+    "git branch", "git branch -a", "git branch -l", "git branch --list",
+    "grep *", "rg *", "egrep *", "fgrep *",
+    "ls *", "cat *", "head *", "tail *", "wc *", "pwd",
+    "sed -n *",
+    "find *",
+    "which *", "file *", "du *", "df *",
+    "echo *", "cd *", "stat *", "diff *", "for *",
+    "vibe-path:exact:/home/tarik/.config/vibe",
+    "vibe-path:exact:/home/tarik/.config/vibe/config.d",
+    "vibe-path:exact:/home/tarik/.config/vibe/config.toml",
 ]
 
 [tools.read_file]
 allowlist_extra = [
-    "vibe-path:exact:/home/tarik/.vibe/config.toml",
+    "vibe-path:exact:/home/tarik/.config/vibe/config.toml",
 ]
